@@ -132,7 +132,7 @@ const PROGRAM_DAYS = [
         {name:"Lateral Skater Hops",sets:"3",reps:"8",load:"Bodyweight",note:"⚡ Push hard laterally, stick every landing",exTag:"PLYO"},
         {name:"Lateral Bound & Stick",sets:"3",reps:"6",load:"Bodyweight",note:"⚡ HOCKEY: skating-stride push — bound sideways off one leg, stick the landing on the other for 2 sec",exTag:"PLYO"},
       ]},
-      {name:"Single-Leg Hip Thrust (DB)",sets:"4",reps:"8",load:"",note:"Shoulders on bench, DB on working hip, other leg extended. 2-sec squeeze at top"},
+      {name:"Hip Thrust",          sets:"4",reps:"10",load:"90 lb",     note:"2-sec pause at top on final set — full glute squeeze. Too many plates? Hold one heavy DB across the hips and slow the lowering to 3 sec"},
       {name:"Romanian Deadlift",   sets:"4",reps:"10",load:"35 lb each",note:"Slow descent — feel the hamstring load, don't round"},
       {name:"Single-Leg RDL (DB)", sets:"3",reps:"8", load:"",note:"Soft knee, hinge on one leg, DB in the opposite hand. Hips square, reach long"},
       {name:"Hamstring Curl Machine",sets:"3",reps:"8",load:"80 lb",    note:"3-sec eccentric — control on the way down"},
@@ -167,16 +167,16 @@ const PROGRAM_DAYS = [
     exercises:[
       {name:"Broad Jump",          sets:"3",reps:"5", load:"Bodyweight",note:"⚡ Max distance — explode, stick landing",exTag:"PLYO"},
       {name:"Front Squat",         sets:"4",reps:"8", load:"35 lb each",note:"Upright torso — elbows high, position is everything"},
-      {variants:[
-        {name:"Bulgarian Split Squat",sets:"3",reps:"8",load:"25 lb each",note:"Rear foot elevated — torso tall, knee tracks over toe"},
-        {name:"Cossack Squat",sets:"3",reps:"6",load:"",note:"Wide stance, sink into one leg, other leg straight with toes up. Light DB at chest. Hockey groin + hip strength"},
-        {name:"Slider Lunge",sets:"3",reps:"6",load:"Bodyweight",note:"Towel under one foot on a smooth floor. Slide out to the side, other knee bends, then pull back to start. Control the glide — this is the skating pattern"},
-      ]},
+      {name:"Bulgarian Split Squat",sets:"3",reps:"8",load:"25 lb each",note:"Rear foot elevated — torso tall, knee tracks over toe"},
       {name:"Cable Hip Abduction", sets:"3",reps:"12",load:"10 lb",     note:"Ankle cuff, stand side-on — feel glute med, no leaning"},
       {name:"Leg Extension Machine",sets:"3",reps:"10",load:"50 lb",    note:"Full extension, 2-sec hold at top"},
       {name:"Cable Woodchop",      sets:"3",reps:"10",load:"15 lb",     note:"🔥 Rotate from hips — athletic rotational power",exTag:"ABS"},
       {name:"Single-Leg Calf Raise (DB)",sets:"3",reps:"12",load:"",note:"DB in one hand, other hand on a wall. Full stretch at bottom, 1-sec pause at top. Pair with leg extensions"},
-      {name:"Cable Hip Adduction",after:3,sets:"3",reps:"12",load:"",note:"Same ankle cuff as abduction. Stand side-on, swing the working leg across in front, slow and controlled. Inner-thigh strength for skating push-off"},
+      {after:3,variants:[
+        {name:"Cable Hip Adduction",sets:"3",reps:"12",load:"",note:"Same ankle cuff as abduction. Stand side-on, swing the working leg across in front, slow and controlled. Inner-thigh strength for skating push-off"},
+        {name:"Cossack Squat",sets:"3",reps:"6",load:"",note:"Wide stance, sink into one leg, other leg straight with toes up. Light DB at chest. Hockey groin + hip strength"},
+        {name:"Slider Lunge",sets:"3",reps:"6",load:"Bodyweight",note:"Towel under one foot on a smooth floor. Slide out to the side, other knee bends, then pull back to start. Control the glide — this is the skating pattern"},
+      ]},
     ]},
 ];
 
@@ -712,7 +712,7 @@ function renderWorkout(){
   }
 
   // Cable-free
-  const cf=CABLE_FREE[day.label]||[];
+  const cf=(CABLE_FREE[day.label]||[]).filter(c=>day.exercises.some(e=>e&&e.name===c.original));
   if(cf.length){
     html+=`<div class="cable-section">
       <div class="bebas" style="font-size:16px;color:#888;margin-bottom:5px">NO CABLE? USE THESE</div>
